@@ -18,9 +18,9 @@ export async function getProvidersOverview(service?: ServiceName) {
       quotaResetAt: providers.quotaResetAt,
       services: sql<string[]>`coalesce((
         select array_agg(s.name order by s.name) from ${providerServices} ps
-        join ${services} s on s.id = ps.service_id where ps.provider_id = ${providers.id}
+        join ${services} s on s.id = ps.service_id where ps.provider_id = "providers"."id"
       ), '{}')`,
-      totalLeads: sql<number>`(select count(*)::int from ${leadAssignments} la where la.provider_id = ${providers.id})`,
+      totalLeads: sql<number>`(select count(*)::int from ${leadAssignments} la where la.provider_id = "providers"."id")`,
     })
     .from(providers)
     .orderBy(asc(providers.id))
